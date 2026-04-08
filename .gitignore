@@ -2,9 +2,12 @@
 .gradle/
 build/
 app/build/
-gradle/
+gradle/*
 !gradle/wrapper/
+!gradle/wrapper/*
 !gradle/libs.versions.toml
+gradle/wrapper/gradle-wrapper.jar
+
 
 # Local configuration
 local.properties
