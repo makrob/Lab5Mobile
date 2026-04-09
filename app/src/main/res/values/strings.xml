@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">Lab5Mobile</string>
+    <string name="search_hint">Поиск аэропорта (IATA или название)</string>
+    <string name="no_favorites">Нет избранных рейсов</string>
+    <string name="no_flights">Рейсы не найдены</string>
+    <string name="error_title">Ошибка</string>
+    <string name="close">Закрыть</string>
+    <string name="passengers">Пассажиров</string>
+    <string name="flight">Рейс</string>
+    <string name="from">Из</string>
+    <string name="to">В</string>
 </resources>
