@@ -29,7 +29,8 @@ class FlightSearchViewModel(
         val isLoading: Boolean = false,
         val error: String? = null,
         val showSuggestions: Boolean = false,
-        val selectedAirport: AirportSuggestion? = null
+        val selectedAirport: AirportSuggestion? = null,
+        val errorCode: String? = null
     )
 
     private val _uiState = MutableStateFlow(UIState())
@@ -82,7 +83,7 @@ class FlightSearchViewModel(
             } catch (e: Exception) {
                 _uiState.update {
                     it.copy(
-                        error = "Ошибка загрузки рейсов: ${e.message}",
+                        error = "loading_flights_error",
                         isLoading = false
                     )
                 }
@@ -106,7 +107,7 @@ class FlightSearchViewModel(
             } catch (e: Exception) {
                 _uiState.update {
                     it.copy(
-                        error = "Ошибка загрузки избранного: ${e.message}",
+                        error = "loading_favorite_error",
                         isLoading = false
                     )
                 }
@@ -141,7 +142,9 @@ class FlightSearchViewModel(
                     }
                 }
             } catch (e: Exception) {
-                _uiState.update { it.copy(error = "Ошибка при обновлении избранного: ${e.message}") }
+                _uiState.update { it.copy(
+                    error = "update_favorite_error"
+                )}
             }
         }
     }
@@ -152,7 +155,9 @@ class FlightSearchViewModel(
                 removeFavoriteUseCase(favorite.departureCode, favorite.destinationCode)
                 loadFavoriteFlights()
             } catch (e: Exception) {
-                _uiState.update { it.copy(error = "Ошибка при удалении из избранного: ${e.message}") }
+                _uiState.update { it.copy(
+                    error = "error_remove_favorite"
+                )}
             }
         }
     }

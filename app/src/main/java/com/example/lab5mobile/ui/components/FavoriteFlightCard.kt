@@ -15,6 +15,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.lab5mobile.domain.models.FavoriteFlight
+import androidx.compose.ui.res.stringResource
+import com.example.lab5mobile.R
 
 @Composable
 fun FavoriteFlightCard(
@@ -64,7 +66,7 @@ fun FavoriteFlightCard(
             ) {
                 Icon(
                     imageVector = Icons.Default.Delete,
-                    contentDescription = "Удалить из избранного",
+                    contentDescription = stringResource(R.string.remove_from_favorites),
                     tint = MaterialTheme.colorScheme.error
                 )
             }

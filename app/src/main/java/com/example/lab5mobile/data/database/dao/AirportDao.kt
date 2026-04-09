@@ -20,5 +20,5 @@ interface AirportDao {
     suspend fun getAirportByIataCode(iataCode: String): AirportEntity?
 
     @Query("SELECT * FROM airport ORDER BY passengers DESC")
-    fun getAllAirports(): Flow<List<AirportEntity>>  // Убедитесь, что этот метод есть
+    fun getAllAirports(): Flow<List<AirportEntity>>
 }

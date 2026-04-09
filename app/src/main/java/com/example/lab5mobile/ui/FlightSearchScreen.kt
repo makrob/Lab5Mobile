@@ -12,6 +12,8 @@ import androidx.compose.ui.window.PopupProperties
 import com.example.lab5mobile.ui.components.FavoriteFlightCard
 import com.example.lab5mobile.ui.components.FlightCard
 import com.example.lab5mobile.ui.components.SearchTextField
+import androidx.compose.ui.res.stringResource
+import com.example.lab5mobile.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -21,10 +23,18 @@ fun FlightSearchScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
+    val errorText = when (uiState.errorCode) {
+        "remove_favorite_error" -> stringResource(R.string.error_remove_favorite)
+        "update_favorite_error" -> stringResource(R.string.error_update_favorite)
+        "loading_flights_error" -> stringResource(R.string.error_loading_flights)
+        "loading_favorite_error" -> stringResource(R.string.error_loading_favorites)
+        else -> stringResource(R.string.undifined_error_title)
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Поиск авиарейсов") },
+                title = { Text(stringResource(R.string.search_flights_title)) },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer
                 )
@@ -105,14 +115,14 @@ fun FlightSearchScreen(
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                text = uiState.error ?: "Неизвестная ошибка",
+                                text = uiState.error ?: stringResource(R.string.undifined_error_title),
                                 style = MaterialTheme.typography.bodyMedium
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Button(
                                 onClick = viewModel::clearError
                             ) {
-                                Text("Закрыть")
+                                Text(stringResource(R.string.close))
                             }
                         }
                     }
@@ -154,11 +164,11 @@ fun FlightSearchScreen(
                             )
                             Spacer(modifier = Modifier.height(16.dp))
                             Text(
-                                text = "Нет избранных рейсов",
+                                text = stringResource(R.string.empty_favorites_title),
                                 style = MaterialTheme.typography.titleMedium
                             )
                             Text(
-                                text = "Начните поиск аэропорта и добавьте рейсы в избранное",
+                                text = stringResource(R.string.empty_favorites_hint),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -178,11 +188,11 @@ fun FlightSearchScreen(
                             )
                             Spacer(modifier = Modifier.height(16.dp))
                             Text(
-                                text = "Рейсы не найдены",
+                                text = stringResource(R.string.empty_flights_title),
                                 style = MaterialTheme.typography.titleMedium
                             )
                             Text(
-                                text = "Попробуйте другой аэропорт",
+                                text = stringResource(R.string.empty_flights_hint),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
