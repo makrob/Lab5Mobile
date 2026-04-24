@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">Lab5Mobile</string>
+    <string name="search_hint">Поиск аэропорта (IATA или название)</string>
+    <string name="search_flights_title">Поиск авиарейсов</string>
+    <string name="no_favorites">Нет избранных рейсов</string>
+    <string name="error_title">Ошибка</string>
+    <string name="undifined_error_title">Неизвестная ошибка</string>
+    <string name="close">Закрыть</string>
+    <string name="passengers">Пассажиров</string>
+    <string name="flight">Рейс</string>
+    <string name="from">Из</string>
+    <string name="to">В</string>
+    <string name="search_icon_description">Поиск</string>
+    <string name="clear_icon_description">Очистить</string>
+    <string name="remove_from_favorites">Удалить из избранного</string>
+    <string name="empty_flights_hint">Попробуйте другой аэропорт</string>
+    <string name="empty_flights_title">Рейсы не найдены</string>
+    <string name="empty_favorites_hint">Начните поиск аэропорта и добавьте рейсы в избранное</string>
+    <string name="empty_favorites_title">Нет избранных рейсов</string>
+    <string name="error_loading_flights">Ошибка загрузки рейсов</string>
+    <string name="error_loading_favorites">Ошибка загрузки избранного</string>
+    <string name="error_update_favorite">Ошибка при обновлении избранного</string>
+    <string name="error_remove_favorite">Ошибка при удалении из избранного</string>
+</resources>
